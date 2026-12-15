@@ -1,0 +1,15 @@
+/build/
+.venv/
+__pycache__/
+*.pyc
+*.class
+.DS_Store
+.env
+.ipynb_checkpoints/
+*.sim/
+*.runs/
+*.gen/
+*.cache/
+*.hw/
+*.jou
+*.log
