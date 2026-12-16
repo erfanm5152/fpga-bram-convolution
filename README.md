@@ -15,3 +15,11 @@ flowchart LR
     BRAM --> RTL[VHDL convolution datapath]
     RTL --> BRAM
 ```
+
+## Problem and solution
+
+Accelerate sliding-window arithmetic on an image tile without copying each 3×3 patch through the processor. The processor writes a 6×6 input and 3×3 kernel to BRAM. The RTL state machine handles address setup, kernel and patch reads, signed multiply-and-sum, and result writes. It advances across the 4×4 output and raises the completion signal when the last result is written. The calculation multiplies each window by the coefficients in their stored orientation.
+
+![Input, kernel and all 16 signed results from the bundled GHDL simulation](docs/bram-result.png)
+
+All 16 output words written by the simulation match a direct sliding-window calculation from the testbench's input. `Done` asserted at about 5.075 µs. The simulation, board design and processor application each have their own walkthrough. [Simulation](simulation/) · [Hardware](hardware/) · [Software](software/)
